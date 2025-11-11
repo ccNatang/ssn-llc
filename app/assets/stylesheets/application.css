@@ -358,14 +358,16 @@ img {
 }
 
 .team-card {
-  display: block;
+  display: flex;             /* ADDED: Use flexbox for vertical alignment */
+  flex-direction: column;    /* ADDED: Stack children vertically */
   text-decoration: none;
+  height: 100%;              /* ADDED: Force the card to take up full grid cell height */
   
   /* Adds a subtle border and shadow */
   border: 1px solid #eee;
   box-shadow: 0 2px 5px rgba(0,0,0,0.05);
-  border-radius: 4px; /* Slightly rounded corners for the whole card */
-  overflow: hidden; /* Keeps the image inside the rounded corners */
+  border-radius: 4px; 
+  overflow: hidden; 
   
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
@@ -383,13 +385,31 @@ img {
 
 /* --- This is where we link your images --- */
 #team-sara-img {
-  background-image: url("sara.jpg");
+  background-image: url("saraPro.png");
 }
 #team-sarah-img {
   background-image: url("sarahM.png");
 }
 #team-nathan-img {
-  background-image: url("nathan.jpg");
+  background-image: url("tang.png");
+}
+#team-olivia-img {
+  background-image: url("livPro.png");
+}
+#team-onyx-img {
+  background-image: url("onyxPro1.png");
+}
+#team-omri-img {
+  background-image: url("omriPro.png");
+}
+#team-isaiah-img {
+  background-image: url("isaiahPro.png");
+}
+#team-nico-img {
+  background-image: url("nicoPro.png");
+}
+#team-levi-img {
+  background-image: url("leviPro.png");
 }
 
 /* This is the black info box */
@@ -398,6 +418,12 @@ img {
   color: #fff;
   padding: 25px;
   text-align: center;
+  flex-grow: 1; 
+
+  /* === NEW ADDITIONS TO ALIGN CONTENT TO THE BOTTOM === */
+  display: flex;             /* Enable flexbox for internal alignment */
+  flex-direction: column;    /* Stack items vertically */
+  justify-content: flex-end;;
 }
 
 /* "Sarah (CPA)" */
