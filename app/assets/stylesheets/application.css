@@ -1,0 +1,362 @@
+/* === General Site-Wide Styles === */
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.6;
+  background-color: #f0f4f8; /* Subtle light blue */
+  color: #333; /* Dark gray text for readability */
+  margin: 0; /* Updated: We move padding to containers */
+  padding: 0;
+}
+
+/* This creates a centered content area for non-home pages */
+.container {
+  max-width: 900px;
+  margin: 0 auto; /* Centered */
+  padding: 0 20px 30px 20px; /* 30px top/bottom, 20px sides */
+  background-color: #ffffff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+/* Make all images responsive */
+img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 5px;
+}
+
+/* === "About Us" Page Specific Styles === */
+
+/* We'll use Flexbox to put Sarah and Nathan side-by-side */
+
+
+/* === New Navigation Styles === */
+.main-nav {
+  width: 100%;
+  background-color: #000; /* Black background */
+  padding: 15px 0;
+
+  position: sticky;   /* This makes it stick */
+  top: 0;             /* This tells it to stick at the top of the screen */
+  z-index: 1000;      /* This ensures it stays on top of other content */
+}
+
+/* This is an inner div to center the nav links */
+.nav-content {
+  width: 900px; /* Matches our .container width */
+  margin: 0 auto;
+  
+  /* Arranges logo on left, links on right */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* === New Logo Styles === */
+.nav-logo {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.nav-logo img {
+  height: 40px; /* Set this to the height you want */
+  width: auto;
+}
+
+/* === New Nav Link Group Styles === */
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 80px; /* Space between the main and utility groups */
+}
+
+.nav-links a {
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 0.9em;
+}
+
+.nav-links a:hover {
+  text-decoration: underline;
+}
+
+.nav-group-main {
+  display: flex;
+  gap: 25px; /* Space between each link */
+}
+
+.nav-group-main a {
+  text-transform: uppercase; /* Makes them all-caps */
+}
+
+.nav-group-utility {
+  display: flex;
+  gap: 25px; /* Space between each link */
+}
+
+
+/* === New Hero Section Styles === */
+.hero-section {
+  /* This creates the height. 70vh = 70% of the viewport height */
+  height: 70vh; /* We changed this from 90vh */
+  
+  /* --- This is the background image --- */
+  background-image: url("home-page.png");
+  background-size: cover;
+  background-position: center;
+
+  /* --- These lines center the text --- */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  /* This is needed to layer the text */
+  position: relative;
+}
+
+.hero-text {
+  color: white;
+  font-size: 7rem; /* 7rem = very large text */
+  font-weight: bold;
+  text-align: center;
+  position: relative;
+  z-index: 2; /* Puts the text on top of the red line */
+}
+
+/* This creates the red line using a "pseudo-element" */
+.hero-text::before {
+  content: '';
+  display: block;
+  position: absolute;
+  width: 120%;
+  height: 4px;
+  background-color: #1546e6; /* A strong red */
+  top: 50%;
+  left: -10%;
+  transform: translateY(-50%);
+  z-index: -1; /* Puts the line *behind* the text */
+}
+
+/* === New "Family of Companies" Section === */
+.companies-section {
+  background-color: #ffffff;
+  padding: 60px 0;
+  text-align: center;
+}
+
+/* "FROM CONCEPT TO..." */
+.pre-title {
+  color: #333;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  position: relative;
+  display: inline-block;
+}
+
+.pre-title::after {
+  content: '';
+  display: block;
+  width: 40px;
+  height: 2px;
+  background-color: #1546e6;
+  margin: 10px auto 0;
+}
+
+/* "Kraus-Anderson Family of Companies" */
+.companies-title {
+  color: #000;
+  font-size: 2.5rem;
+  font-weight: bold;
+  margin-top: 0;
+  margin-bottom: 40px;
+}
+
+/* Grid container for the 3 cards */
+.companies-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr; /* Three equal columns */
+  gap: 30px;
+  text-align: left;
+}
+
+/* Individual card styles */
+.company-card {
+  height: 450px;
+  background-size: cover;
+  background-position: center;
+  border-radius: 8px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 25px;
+  text-decoration: none;
+  overflow: hidden;
+  transition: transform 0.3s ease;
+}
+
+.company-card:hover {
+  transform: translateY(-5px);
+}
+
+/* These are the individual background images */
+#card-1 { background-image: url("card-1.png"); }
+#card-2 { background-image: url("card-2.png"); }
+#card-3 { background-image: url("card-3.png"); }
+
+/* This is the dark gradient overlay at the bottom */
+.company-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,0) 40%, rgba(0,0,0,0.8) 100%);
+  z-index: 1;
+}
+
+/* Container for the text, to sit on top of the overlay */
+.card-content {
+  position: relative;
+  z-index: 2;
+}
+
+/* "Creating Meaningful Places" */
+.card-title {
+  color: #ffffff;
+  font-size: 1.8rem;
+  font-weight: bold;
+  margin: 0 0 10px 0;
+}
+
+/* "DEVELOPMENT ->" */
+.card-link {
+  color: #1546e6;
+  font-size: 0.9rem;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+/* === New "About Us" Team Page Styles === */
+
+.team-grid {
+  display: grid;
+  /* This now creates a 3-column layout */
+  grid-template-columns: 1fr 1fr 1fr; 
+  gap: 30px; /* Space between the cards */
+}
+
+.team-card {
+  display: block;
+  text-decoration: none;
+  
+  /* Adds a subtle border and shadow */
+  border: 1px solid #eee;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+  border-radius: 4px; /* Slightly rounded corners for the whole card */
+  overflow: hidden; /* Keeps the image inside the rounded corners */
+  
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.team-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.team-image {
+  height: 400px; /* You can adjust this height */
+  background-size: cover;
+  background-position: center; /* Centers the image */
+}
+
+/* --- This is where we link your images --- */
+#team-sara-img {
+  background-image: url("sara.jpg");
+}
+#team-sarah-img {
+  background-image: url("sarahM.png");
+}
+#team-nathan-img {
+  background-image: url("nathan.jpg");
+}
+
+/* This is the black info box */
+.team-info {
+  background: #000;
+  color: #fff;
+  padding: 25px;
+  text-align: center;
+}
+
+/* "Sarah (CPA)" */
+.team-name {
+  display: block;
+  font-weight: bold;
+  font-size: 1.3rem;
+  margin-bottom: 5px;
+}
+
+/* "This is a short sentence..." */
+.team-title {
+  display: block;
+  font-size: 0.9rem;
+  color: #f0f0f0; /* Slightly lighter than pure white */
+}
+
+/* "VIEW BIO" */
+.team-bio {
+  display: inline-block;
+  margin-top: 20px;
+  font-size: 0.8rem;
+  font-weight: normal; /* Removed bold to match example */
+  color: #aaa;
+  letter-spacing: 1px;
+  text-transform: uppercase; /* Ensures it's all caps */
+}
+/* === New Page Header Title (About Us) === */
+
+.page-header-container {
+  position: relative; /* Anchors the background text */
+  margin-bottom: 40px; /* Space below the title */
+  padding-top: 20px; /* Gives the main title some space */
+  
+  /* This is the key: it clips the giant background text */
+  overflow: hidden; 
+  min-height: 80px;
+}
+
+/* This is the main title: "Our Team" */
+.page-header-main {
+  /* We're re-using .companies-title, so just need to position it */
+  position: relative; /* Sits on top of the background */
+  z-index: 2; /* Ensures it's in front */
+  
+  /* Remove default margins that might interfere */
+  margin: 0; 
+}
+
+/* This is the giant faded "LEADERSHIP" text */
+.page-header-background {
+  position: absolute;
+  top: -100px; /* Aligns it to the top of the container */
+  left: 0;
+  z-index: 1; /* Sits behind the main title */
+  
+  font-size: 9.0rem; /* Very, very large font */
+  font-weight: 800; /* Extra bold */
+  color: #000;
+  opacity: 0.05; /* This makes it very faded */
+  
+  /* This is crucial: it prevents the text from wrapping */
+  white-space: nowrap; 
+  
+  /* Makes it non-selectable, so it just feels like a background */
+  user-select: none; 
+}
