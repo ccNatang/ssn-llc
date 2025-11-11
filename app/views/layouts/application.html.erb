@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
   <head>
-    <title>Sarah (CPA), and Nathan (IT guy) LLC</title>
+    <title>Sara, Sarah, and Nathan LLC</title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
@@ -44,6 +44,39 @@
         <%= yield %>
       </div>
     <% end %>
+    <footer class="site-footer">
+  <div class="footer-content">
     
+    <div class="footer-column footer-logo">
+      <%= link_to root_path do %>
+        <%= image_tag "logo1.png", alt: "SSN LLC Logo", class: "footer-logo-img" %>
+      <% end %>
+    </div>
+
+    <div class="footer-column">
+      <strong>CORPORATE OFFICE</strong>
+      <p>
+        601 South Eighth Street<br>
+        Minneapolis, MN 55404
+      </p>
+      <p>777-777-7777</p>
+    </div>
+
+    <div class="footer-column">
+      <strong>CONNECT WITH US</strong>
+      <div class="social-icons">
+        <a href="#" class="social-icon">f</a>
+        <a href="#" class="social-icon">in</a>
+        <a href="#" class="social-icon">Y</a>
+        <a href="#" class="social-icon">X</a>
+      </div>
+    </div>
+
+    <div class="footer-column footer-copyright">
+      <p>&copy; 2025 Sara, Sarah, and Nathan LLC.</p>
+    </div>
+
+  </div>
+</footer>
   </body>
 </html>

@@ -116,27 +116,64 @@ img {
   position: relative;
 }
 
-.hero-text {
-  color: white;
-  font-size: 7rem; /* 7rem = very large text */
-  font-weight: bold;
-  text-align: center;
+.hero-text-container {
   position: relative;
-  z-index: 2; /* Puts the text on top of the red line */
+  text-align: center;
 }
 
 /* This creates the red line using a "pseudo-element" */
-.hero-text::before {
-  content: '';
-  display: block;
+.hero-text-foreground {
+  color: white;
+  font-size: 7rem;
+  font-weight: bold;
+  position: relative;
+  z-index: 2;
+  top: 0; 
+  padding: 0 10px; 
+  
+  /* ADD BLUE OUTLINE/EDGE HERE */
+  text-shadow: 
+    -2px -2px 0 #1546e6, 
+    2px -2px 0 #1546e6,
+    -2px 2px 0 #1546e6,
+    2px 2px 0 #1546e6,
+    0 0 8px rgba(21, 70, 230, 0.7); /* Adds a more noticeable, soft blue glow */
+  
+  /* Crucial for the "opposite" color effect. */
+  mix-blend-mode: exclusion;
+}
+
+.hero-text-background {
   position: absolute;
-  width: 120%;
-  height: 4px;
-  background-color: #1546e6; /* A strong red */
-  top: 50%;
-  left: -10%;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  color: #000; 
+  opacity: 0.7;
+  z-index: 1;
+  font-size: 15rem; 
+  font-weight: 900; 
+  line-height: 0.8;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  
+  /* SHIFT UPWARD: Adjusting the position relative to the foreground text */
   transform: translateY(-50%);
-  z-index: -1; /* Puts the line *behind* the text */
+}
+
+.hero-text-line {
+  position: absolute;
+  /* Position it relative to the large black word text. 0.3em should place it close to the bottom. */
+  bottom: -0.1em; 
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%; /* Span across the area of the word */
+  height: 4px;
+  background-color: #1546e6; /* The strong blue color */
+  z-index: 1;
 }
 
 /* === New "Family of Companies" Section === */
@@ -184,6 +221,72 @@ img {
   text-align: left;
 }
 
+/* Full-width Card Style (Spanning all 3 columns but with margins) */
+.company-card-full-width {
+  /* Layout & Sizing */
+  grid-column: 1 / -1; 
+  margin: 0 10%; /* 20% margin on left and right sides */
+  height: 320px; /* Reduced height for a thinner banner look */
+  border-radius: 8px; 
+  overflow: hidden; 
+  position: relative; 
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  /* --- CRITICAL FIX: Image & Overlay Combined --- */
+  
+  /* 1. Set a linear gradient (overlay) 
+     2. Then set the actual image
+     This ensures the image shows AND the text remains readable. */
+  background-image: 
+    linear-gradient(180deg, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.7) 100%),
+    url('card-4.png'); /* !! REPLACE this path !! */
+    
+  background-size: cover; /* <--- Example: Make the image 150% of the banner's width */
+                              /* 'auto' keeps the height proportional */
+  background-position: center; 
+  background-repeat: no-repeat;
+  
+  /* Content Styling */
+  display: block; /* Change from flex to block on the main card */
+  padding: 0; /* Remove padding here, we'll put it on the content layer */
+}
+
+/* Add a dark gradient overlay for better text readability over the image */
+.company-card-full-width::before {
+    content: none; 
+}
+
+.company-card-full-width .card-content {
+  position: absolute; /* Use absolute to position content over the image */
+  bottom: 30px;      /* Position content near the bottom */
+  left: 40px;        /* Position content near the left edge */
+  right: 40px;       /* Ensure it doesn't overflow the right edge */
+  z-index: 2; 
+  width: auto; /* Allow width to be controlled by left/right */
+  
+  /* --- CRITICAL CHANGE: Set text layout to vertical stack --- */
+  display: block; /* Treat content as a vertical block */
+  text-align: left; /* Align all text elements to the left */
+}
+
+
+/* Ensure text content uses a relative z-index to be over the image/gradient (inherited from .card-content) */
+.company-card-full-width .card-title {
+  font-size: 1.8rem;
+  margin: 0; 
+  color: #fff; 
+}
+
+.company-card-full-width .card-link {
+  color: #1546e6; 
+  font-size: 0.9rem;
+  white-space: nowrap; 
+}
+
+.company-card-full-width:hover {
+  transform: translateY(-5px); 
+
+}
+
 /* Individual card styles */
 .company-card {
   height: 450px;
@@ -202,12 +305,14 @@ img {
 
 .company-card:hover {
   transform: translateY(-5px);
+  
 }
 
 /* These are the individual background images */
 #card-1 { background-image: url("card-1.png"); }
 #card-2 { background-image: url("card-2.png"); }
 #card-3 { background-image: url("card-3.png"); }
+
 
 /* This is the dark gradient overlay at the bottom */
 .company-card::before {
@@ -359,4 +464,217 @@ img {
   
   /* Makes it non-selectable, so it just feels like a background */
   user-select: none; 
+}
+
+/* === New "Latest Updates" Section === */
+.updates-section {
+  background-color: #ffffff;
+  padding: 40px 0; /* Add some spacing */
+  border-top: 1px solid #eee; /* Separator like in the screenshot */
+}
+
+.updates-title {
+  text-align: center;
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: #000;
+  margin-bottom: 40px;
+}
+
+.updates-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 30px;
+}
+
+.update-card {
+  text-decoration: none;
+  color: #333;
+  border: 1px solid #eee;
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.update-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.update-card-image {
+  height: 250px; /* Set a fixed height for uniformity */
+  background-size: cover;
+  background-position: center;
+}
+
+/* Using placeholder images from your project assets */
+#update-img-1 { background-image: url('Ai.png'); }
+#update-img-2 { background-image: url('M9.png'); }
+#update-img-3 { background-image: url('SSNGiving.png'); }
+
+.update-card-title {
+  font-size: 1.1rem;
+  font-weight: bold;
+  padding: 20px;
+  margin: 0;
+}
+
+/* === New Footer Section === */
+.site-footer {
+  background-color: #333; /* Dark background */
+  color: #f0f0f0;
+  padding: 40px 20px;
+  font-size: 0.9em;
+}
+
+.footer-content {
+  max-width: 900px; /* Match the .nav-content width */
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.footer-column {
+  /* Base flex setting for all columns */
+  flex-grow: 0;
+  flex-shrink: 1;
+  flex-basis: auto;
+}
+
+.footer-column.footer-logo {
+  /* Give the logo a bit of space */
+  flex-basis: 150px; 
+  flex-shrink: 0;
+}
+
+.footer-column.footer-copyright {
+  text-align: right;
+  color: #aaa;
+  /* Let space-between handle positioning */
+  flex-grow: 0; 
+}
+
+.footer-column strong {
+  color: #ffffff;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+  display: block;
+}
+
+.footer-column p {
+  margin: 0 0 10px 0;
+  line-height: 1.5;
+}
+
+.social-icons {
+  display: flex;
+  gap: 15px;
+}
+
+/* Styling for the placeholder social icons */
+.social-icon {
+  display: inline-block;
+  color: #333;
+  background-color: #f0f0f0;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  text-align: center;
+  line-height: 30px;
+  text-decoration: none;
+  font-weight: bold;
+  font-family: sans-serif;
+}
+
+.social-icon:hover {
+  background-color: #1546e6; /* Uses your site's blue color */
+  color: #fff;
+}
+
+.footer-logo-img {
+  height: 60px; /* This makes the logo smaller. You can adjust this value. */
+  width: auto;
+}
+
+* --- New Hero Animation Styles --- */
+
+
+.word-cycler {
+  position: relative;
+  /* Ensure the container has the correct size */
+  width: 100%;
+  height: 1.2em;
+  text-align: center;
+  margin: 0;
+  padding: 0;
+}
+
+.word-cycler span {
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 50%; /* Center the words horizontally */
+  transform: translateX(-50%);
+  opacity: 0; /* All words start hidden */
+  
+  /* Apply the new side-swiping animation over a 10s cycle (5 words * 2s each) */
+  animation: word-swipe 15s cubic-bezier(0.86, 0.0, 0.07, 1.0) infinite;
+  
+  /* Inherit the large font size of the parent to match the background */
+  font-size: 1em; 
+}
+
+/* Apply staggered animation delay to each word so they appear sequentially */
+.word-cycler span:nth-child(1) { /* BUILD */
+  animation-delay: 0s;
+}
+.word-cycler span:nth-child(2) { /* PROTECT */
+  animation-delay: 3s;
+}
+.word-cycler span:nth-child(3) { /* CHAMPION */
+  animation-delay: 6s;
+}
+.word-cycler span:nth-child(4) { /* CREATE */
+  animation-delay: 9s;
+}
+.word-cycler span:nth-child(5) { /* OWN */
+  animation-delay: 12s;
+}
+
+
+/* Keyframes for the side-swiping transition */
+@keyframes word-swipe {
+  /* Start position: hidden off-screen to the left */
+  0% { 
+    opacity: 0; 
+    transform: translate(-100%, 0); 
+  }
+  
+  /* Swipe-in: 0.2s transition to visible and centered */
+  2% {
+    opacity: 1;
+    transform: translate(-50%, 0); 
+  }
+  
+  /* Hold: Stay visible and centered for 1.6s */
+  18% {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+  
+  /* Swipe-out: 0.2s transition to hidden and slightly right */
+  20% {
+    opacity: 0;
+    transform: translate(0, 0); 
+  }
+  
+  /* Wait: Remain hidden until the next cycle */
+  100% {
+    opacity: 0;
+  }
 }
